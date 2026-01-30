@@ -2,7 +2,10 @@ const API_BASE = 'http://localhost:8000/api'
 
 class EventTracker {
   constructor() {
-    this.sessionId = this.generateSessionId()
+    // this.sessionId = this.generateSessionId()
+    this.sessionId = localStorage.getItem("session_id") 
+     || this.generateSessionId()
+    localStorage.setItem('session_id', this.sessionId)
     this.cartState = { items: 0, value: 0 }
     this.updateUserId()
     // Don't init session immediately - wait for user state to be determined
@@ -196,6 +199,7 @@ class EventTracker {
   trackPageView(page) {
     this.trackSession('page_view', { page })
   }
+  
 
   endSession() {
     this.trackSession('end')
